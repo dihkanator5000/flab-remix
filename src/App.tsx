@@ -2,30 +2,39 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Introduction from "./components/Introduction";
 import Team from "./components/Team";
-import Split from "./components/Split";
+import Vision from "./components/Vision";
+import Tailored from "./components/Tailored";
 import Works from "./components/Works";
 import Services from "./components/Services";
 import Testimonials from "./components/Testimonials";
 import Cta from "./components/Cta";
 import Blog from "./components/Blog";
+import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import { useReveal } from "./hooks/useReveal";
 
 export default function App() {
+  useReveal();
+
   return (
-    <main>
+    <>
       <Navbar />
-      <Hero />
-      <Introduction />
-      <Team />
-      <Split title="Global taste, local expertise" body="Our vision is to create memories that last for a lifetime while staying relevant to cultural and current trends." />
-      <Works />
-      <Services />
-      <Testimonials />
-      <Cta />
-      <Blog />
-      <Contact />
+      <main id="top">
+        <Hero />
+        <Introduction />
+        <Team />
+        <Vision />
+        <Tailored />
+        <Works />
+        <Services />
+        <Testimonials />
+        <Cta />
+        <Blog />
+        <About />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }

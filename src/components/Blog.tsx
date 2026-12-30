@@ -1,37 +1,59 @@
-const posts = [
-  { title: "Wedding Do's & Dont's", date: "Dec 14", locale: "English" },
-  { title: "Chuẩn Bị Đám Cửư Bao Làu Thì Đủ?", date: "Dec 10", locale: "Vietnamese" },
-  { title: "Vì Sao Nên Tôn Trọng Dress Code?", date: "Dec 5", locale: "Vietnamese" },
-];
+import type { CSSProperties } from "react";
+import { links, posts } from "../data/content";
+import { ArrowRight, ArrowUpRight } from "./Icons";
+
+const delay = (ms: number): CSSProperties =>
+  ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 
 export default function Blog() {
   return (
-    <section id="blog" className="section section--tight">
+    <section id="journal" className="section section--line">
       <div className="container">
-        <div className="section-header">
-          <span className="kicker">Blog</span>
-          <h2 className="section-title fade-in">Stay updated</h2>
-          <p className="section-desc fade-in" style={{ animationDelay: "100ms" }}>
+        <div className="section-head" data-reveal>
+          <div className="section-meta section-meta--center">
+            <span className="section-meta__idx">09</span>
+            <span>Blog</span>
+          </div>
+          <h2 className="display-2">Stay Updated</h2>
+          <p className="lead">
             Inspiration, tips and stories from weddings and events across Vietnam.
           </p>
         </div>
-        <div className="blog-list">
-          {posts.map((p, i) => (
-            <div key={p.title} className="blog-item fade-in" style={{ animationDelay: `${i * 80}ms` }}>
-              <div className="blog-meta">
-                <span className="blog-date">{p.date}</span>
-                <span className="blog-day">{p.locale}</span>
+
+        <div className="journal__grid">
+          {posts.map((post, i) => (
+            <a
+              key={post.title}
+              className="post-card"
+              href={post.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-reveal
+              style={delay(i * 110)}
+            >
+              <div className="post-card__media">
+                <img src={post.image} alt="" loading="lazy" decoding="async" />
               </div>
-              <div className="blog-content">
-                <h3>{p.title}</h3>
-                <p>Practical guidance for couples planning their big day, written by The F Lab team.</p>
-                <a href="#" className="blog-link">Read more</a>
+              <div className="post-card__body">
+                <span className="post-card__cat">{post.category}</span>
+                <h3 className="post-card__title">{post.title}</h3>
+                <span className="post-card__more">
+                  Read more <ArrowUpRight />
+                </span>
               </div>
-            </div>
+            </a>
           ))}
         </div>
-        <div style={{ textAlign: "center", marginTop: "1.5rem" }}>
-          <a href="#" className="btn btn--text">Check Our Full Blog Posts</a>
+
+        <div className="journal__foot" data-reveal>
+          <a
+            className="text-link"
+            href={links.blog}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Check Our Full Blog Posts <ArrowRight size={14} />
+          </a>
         </div>
       </div>
     </section>

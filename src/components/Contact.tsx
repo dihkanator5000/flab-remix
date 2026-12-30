@@ -1,32 +1,96 @@
+import { contact, links } from "../data/content";
+import { ArrowRight } from "./Icons";
+
+const socials = [
+  { label: "Instagram", href: contact.instagram },
+  { label: "Facebook", href: contact.facebook },
+  { label: "YouTube", href: contact.youtube },
+  { label: "TikTok", href: contact.tiktok },
+];
+
 export default function Contact() {
   return (
-    <section id="contact" className="section section--tight">
+    <section id="contact" className="section section--line">
       <div className="container">
-        <div className="section-header text-center">
-          <span className="kicker">Contact us</span>
-          <h2 className="section-title fade-in">Let’s make it happen</h2>
-          <p className="section-desc fade-in" style={{ animationDelay: "100ms" }}>
-            Share your story and allow us to plan your special day the way you’d dream of.
-          </p>
-        </div>
-        <div className="contact-grid">
-          <div className="contact-item fade-in">
-            <span className="contact-label">Phone</span>
-            <a href="tel:+84385950033" className="contact-value">(+84) 38 595 0033</a>
+        <div className="contact__grid">
+          <div className="contact__intro" data-reveal>
+            <div className="section-meta">
+              <span className="section-meta__idx">11</span>
+              <span>Contact Us</span>
+            </div>
+            <h2 className="display-2">Let&rsquo;s Talk About Your Dream Wedding Today!</h2>
+            <p className="lead">
+              Share your story and allow us to plan your special day the way you&rsquo;d dream
+              of.
+            </p>
+
+            <div className="contact-list">
+              <div className="contact-row">
+                <span className="contact-row__label">Phone</span>
+                <a className="contact-row__value" href={contact.phoneHref}>
+                  {contact.phone}
+                </a>
+              </div>
+              <div className="contact-row">
+                <span className="contact-row__label">Email</span>
+                <a className="contact-row__value" href={`mailto:${contact.email}`}>
+                  {contact.email}
+                </a>
+              </div>
+              <div className="contact-row">
+                <span className="contact-row__label">Studios</span>
+                <p className="contact-row__value">
+                  {contact.addresses.map((address) => (
+                    <span key={address}>{address}</span>
+                  ))}
+                </p>
+              </div>
+            </div>
+
+            <div className="socials" aria-label="Follow The F Lab">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  className="social-pill"
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {social.label}
+                </a>
+              ))}
+            </div>
           </div>
-          <div className="contact-item fade-in">
-            <span className="contact-label">Email</span>
-            <a href="mailto:info@theflab.co" className="contact-value">info@theflab.co</a>
-          </div>
-          <div className="contact-item fade-in" style={{ gridColumn: "1 / -1" }}>
-            <span className="contact-label">Address</span>
-            <p className="contact-value">Hanoi, Vietnam • Ho Chi Minh City, Vietnam</p>
-          </div>
-          <div style={{ gridColumn: "1 / -1", display: "flex", gap: "1rem", justifyContent: "center", marginTop: "1rem" }}>
-            <a href="https://www.instagram.com/theflab.weddingplanner/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="Instagram">📷</a>
-            <a href="#" className="social-link" aria-label="Facebook">📇</a>
-            <a href="#" className="social-link" aria-label="TikTok">🎥</a>
-          </div>
+
+          <aside className="contact-card" data-reveal style={{ ["--reveal-delay" as string]: "140ms" }}>
+            <div className="contact-card__mark" aria-hidden="true" />
+            <div>
+              <p className="contact-card__kicker">The dream wedding is real</p>
+              <h3 className="contact-card__title">The Dream Wedding Is Real</h3>
+              <p className="contact-card__copy">
+                With more than 8 years of experience in our hands, we can deliver the best
+                services.
+              </p>
+            </div>
+            <div className="contact-card__foot">
+              <a
+                className="btn btn--rose"
+                href={links.contact}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Contact Us <ArrowRight size={14} />
+              </a>
+              <a
+                className="contact-card__handle"
+                href={contact.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Follow {contact.instagramHandle}
+              </a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>

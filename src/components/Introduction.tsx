@@ -1,40 +1,55 @@
+import type { CSSProperties } from "react";
+import { links } from "../data/content";
+import { ArrowRight } from "./Icons";
+
+const delay = (ms: number, extra?: CSSProperties): CSSProperties =>
+  ({ "--reveal-delay": `${ms}ms`, ...extra }) as CSSProperties;
+
 export default function Introduction() {
   return (
-    <section className="section">
+    <section id="introduction" className="section section--line">
       <div className="container">
-        <div className="section-header">
-          <span className="kicker">Introduction</span>
-          <h2 className="section-title fade-in">The F Lab</h2>
-          <p className="section-desc fade-in" style={{ animationDelay: "100ms" }}>
-            The F Lab is a creative consultation team that specializes in high-level bespoke services,
-            dedicated to the planning, management, design and production of wedding and event
-            experiences across Vietnam.
-          </p>
-        </div>
         <div className="split">
-          <div className="split-text">
-            <p className="mb-4" style={{ fontSize: "1.125rem", color: "var(--text-soft)" }}>
-              We believe every celebration is a story worth telling — designed with intention, from
-              the first conversation to the last dance.
+          <div className="split__text" data-reveal>
+            <div className="section-meta">
+              <span className="section-meta__idx">01</span>
+              <span>Introduction</span>
+            </div>
+
+            <p className="intro__lead">
+              The F Lab is a creative consultation team that specializes in{" "}
+              <em>high-level bespoke services</em>, dedicated to the planning, management,
+              design and production of weddings, &amp; events local &amp; worldwide.
             </p>
-            <a href="#contact" className="btn btn--outline">
-              Start planning
+
+            <a
+              className="btn btn--dark"
+              href={links.contact}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Start planning <ArrowRight size={14} />
             </a>
           </div>
-          <div className="split-media fade-in" style={{ animationDelay: "80ms" }}>
-            <div
-              style={{
-                width: "100%",
-                height: "420px",
-                background: "#e8e0d8",
-                borderRadius: "var(--radius-lg)",
-                border: "var(--border)",
-                boxShadow: "var(--shadow)",
-                backgroundImage:
-                  "radial-gradient(circle at 30% 40%, rgba(192,138,110,0.10) 0%, transparent 50%)",
-              }}
-              aria-hidden="true"
-            />
+
+          <div className="split__media" data-reveal style={delay(120)}>
+            <figure className="figure">
+              <img
+                className="figure__img figure__img--tall"
+                src="/images/intro.jpg"
+                alt="A bride in an embroidered gown — The F Lab wedding"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="figure__caption">
+                <span>The F Lab — Selected weddings</span>
+                <span>Fig. 01</span>
+              </figcaption>
+            </figure>
+            <div className="badge-card" aria-hidden="true">
+              <img src="/images/logo.svg" alt="" width={16} height={20} />
+              <span>Hanoi — Ho Chi Minh City</span>
+            </div>
           </div>
         </div>
       </div>

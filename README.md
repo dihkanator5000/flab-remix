@@ -1,6 +1,6 @@
 # The F Lab — Editorial Brand-Book Remix
 
-A React + Vite remix of [theflab.co](https://www.theflab.co/) (The F Lab — Wedding & Events Planner, Hanoi & Ho Chi Minh City), art-directed as a **luxury editorial brand book**. The current **v3** pass keeps the editorial voice but replaces the rounded/pill language with **sharp geometry, liquid-glass surfaces, pointer 3D tilt and kinetic type** — see [“v3 interaction layer”](#v3-interaction-layer-sharp--liquid-glass--3d).
+A React + Vite remix of [theflab.co](https://www.theflab.co/) (The F Lab — Wedding & Events Planner, Hanoi & Ho Chi Minh City), art-directed as a **luxury editorial brand book**. The current **v4** pass rebuilds the app around the **real theflab.co brand system**: the site’s actual palette/type, its exact 5-slide × 4-image crossfade filmstrip, and a dependency-free hash router with **29 real internal pages** (portfolio, 5 services, 10 client reviews, 6 journal posts, about, contact). See [“v4 — the real-brand rebuild”](#v4--the-real-brand-rebuild-2026-12-31) below. The v1–v3 history (editorial brand-book, then sharp/liquid-glass/3D) is documented further down.
 
 **Design inputs**
 
@@ -90,3 +90,62 @@ npm run lint     # oxlint
 - Reduced-motion emulation: autoplay does not advance past the 6.5 s window, all 37 reveal nodes and blur words are visible, and manual Next still advances the slide.
 - Mobile 390 px: the topbar fits with no overflow, the hero is single-column, the glass dock is 329 px wide, the overlay opens with 7 links + scroll lock and closes on link tap (`#works` top ≈ 98 px under the header).
 - A full scroll-through produced **0 console errors**, **0 broken images** and **no horizontal overflow** at 1440 px or 390 px; the scrollspy reaches `Contact Us` at the page bottom.
+
+
+---
+
+## v4 — the real-brand rebuild (2026-12-31)
+
+The brief was explicit: ditch the pastel/ivory v3 palette, use the colors and components from the real https://www.theflab.co/ with a little vibrant contrast, remove explanatory “subtext” copy, replicate the website’s actual carousel, research anti-AI-slop patterns, turn every button into a real internal page, and never invent content — scrape, verify, run and debug.
+
+### Research & evidence (outside the repo)
+
+All raw research is preserved in `%TEMP%/opencode/flab-research/`: the rendered homepage/inner-page HTML, the real `theflab.css` (191 KB), the exact slider markup, 133 CDN image URLs, all page markdown, the anti-slop article, the asset manifest and download maps.
+
+- Direct `Invoke-WebRequest` to theflab.co is Cloudflare-blocked (403); the built-in web search returned 402. Working channels were **treg’s free routes** (`treg.google.serp.organic:free`, `treg.web.extract:free`, `litescrape.web.fetch.post:free` — all calls `cost_usd: 0`) and direct downloads from `cdn.prod.website-files.com`.
+- Recovered the real `:root` tokens: `--bg #fcfcfc`, `--white #fff`, `--font #0f0e0f`, `--font-color #32302f`, **`--link/--hover-button #800020`** (the vibrant contrast accent), `--bg-2-3 #d5ccbd`, `--bg-2-4 #ded5c5`, `--text-grey #8e9194`, `--lines #c6ccd2`.
+- Real type stack: **Playfair Display** (serif display), **Poppins** (giant overlay menu, footer, category buttons), **Be Vietnam Pro** (body/forms, correct Vietnamese glyphs).
+- The real hero slider attributes were recovered verbatim: `data-animation="cross" data-autoplay="true" data-delay="4000" data-duration="1000" data-infinite="true" data-disable-swipe="false"`, 5 `.w-slide` groups, each a flex `.hero-grid` of four `.hero-item(-2/-3/-4)` at 23/26/23/26% widths, visible arrows, hidden dot nav, empty `alt=""` images and **no captions**.
+
+### What changed in the app
+
+- **Real palette + type** in `src/styles/tokens.css`; the pastel/rose-gold v3 system and all its components were removed. The standing “sharp corners / no pills” directive was kept (2–4 px radii) even though the real Webflow theme uses 60–909 px pills — a deliberate remix choice.
+- **Exact filmstrip carousel** (`src/components/HeroSlider.tsx`): 5 crossfading slides × 4 real photos, 4000 ms autoplay / 1000 ms crossfade, arrows, touch swipe (44 px threshold), keyboard arrows, hover/focus pause, counter + progress bar, dots intentionally omitted (hidden on the real site), no captions, autoplay and reveal motion fully disabled under `prefers-reduced-motion`.
+- **Dependency-free hash router** (`src/lib/router.tsx`): no new npm dependency, works on any static host / GitHub Pages sub-path; `vite.config.ts` sets `base: './'`. Every nav, footer, card, breadcrumb and CTA is an internal `#/…` route; external theflab.co links survive only as explicit “view original case” links in the lightbox and the social profiles.
+- **29 routes**: Home; Portfolio (19-work masonry + lightbox); Services index (mouse-follow image preview) + 5 service detail pages with their real “Recent Works”; About; Contact; Testimonials index + 10 review detail pages; Blog index + 6 post pages; 404.
+- **Real content only** (`src/data/content.ts` + `src/content/**/*.md`): the exact scraped statements, addresses (236C Le Trong Tan, Thanh Xuan, Hanoi · 111 Bis Ly Chinh Thang, District 3, HCMC), phones `(+84) 38 595 0033` / `+84 94 6867 024`, `info@theflab.co`, socials, founded 2016, team bios, service taglines/titles, review metadata (Project Type / Location / Lead Planner) and vendor credits. Long letters/posts render from cleaned markdown via a small safe renderer (`src/components/Markdown.tsx`) that rewrites the site’s internal links to hash routes. Duplicate title paragraphs were stripped from the markdown.
+- **Honest quote form** (`QuoteForm.tsx`, reused in the drawer and on Contact): validates name/email/message, then composes a real `mailto:info@theflab.co` with the selected service/budget and offers copy-to-clipboard. There is **no fake “submission received” state** — the real site’s side form is itself a non-functional Webflow template (`method="get"`, placeholder `800-345-678` number and Mon–Fri 9–5 junk), which was deliberately not copied.
+- **Anti-slop layout grammar** (from the treg dev.to research): the real palette does the heavy lifting; generic equal 3-card rows were replaced with asymmetric pillar rows, a numbered service index with cursor preview, a 19-item CSS masonry, editorial quote/review indexes, a journal feature + index rows, a real-photo marquee, and one burgundy CTA moment.
+- **Assets**: 99 real files under `public/site/` (~25 MB) — 20 hero frames, 25 work images, 6 blog covers, 5 team images, 7 review thumbnails, 24 review/post gallery images, the official monogram SVG/PNG. All downloaded from the Webflow CDN at `-p-800/-p-1080` variants with original fallback; the unused v1 images were deleted (only `webclip.png` remains for the favicon).
+
+### File map (v4)
+
+```
+src/
+  App.tsx                     # RouterProvider + QuoteProvider + Nav/Footer/Drawer + route switch
+  lib/router.tsx              # hash router, Link, matchRoute (29 routes)
+  lib/quote.tsx               # quote-drawer context
+  data/content.ts             # all structured real copy + asset references
+  data/siteAssets.ts          # generated path map for the 99 downloaded assets
+  data/bodies.ts              # eager ?raw markdown loaders
+  content/reviews/*.md        # 10 cleaned client letters
+  content/posts/*.md          # 6 cleaned journal articles
+  components/                 # Navbar, Footer, QuoteDrawer, QuoteForm, HeroSlider,
+                              # Lightbox, Markdown, Reveal, Icon
+  pages/                      # Home, Portfolio, Services, ServiceDetail, About, Contact,
+                              # Testimonials, ReviewDetail, Blog, PostDetail, NotFound
+  styles/{tokens,chrome,home,pages}.css
+```
+
+### Verification evidence (this pass)
+
+- `npm run build` — **passes**, 57 modules, CSS 52.87 kB (gzip 10.78), JS 337.88 kB (gzip 105.17; final bundle `index-XJjgKhuO.js`). `npm run lint` — exit 0; only the known intentional `set-state-in-effect` / fast-refresh warnings.
+- Dev server (`:5173`) route sweep of all 29 routes: every route renders the expected real H1, **0 broken images**, **0 px horizontal overflow** at 1920/1440 and at 390 px.
+- Production build served by `vite preview` (`:4173`, relative `./assets`): an initial 10-route smoke sweep passed, then a final full link-graph crawl collected **28 unique internal hash targets** from all 28 known pages and visited every one plus an unknown URL — all rendered the expected H1/404, with **0 broken images**, **0 px overflow** and **0 console errors**. The same crawl found no malformed hrefs; all 20 `<button>` elements have a real click handler or form submit, and external links are limited to real social/contact/vendor URLs plus the lightbox’s single `View original case on theflab.co` link (`target="_blank" rel="noopener noreferrer"`). The home hero H1 also has an explicit accessible name so its two visual lines are not read as a run-on title.
+- Interactions exercised in the real browser (Brave, browse extension): giant overlay menu opens with 7 links and navigates/closes; quote drawer opens, empty submit shows 3 validation errors, valid submit produced a Gmail compose URL containing the exact name/email/service/message fields (the test draft was not sent); portfolio lightbox opens on item 1 (“When Two Souls Fall In Love”, 01/19), next → 02/19, closes; carousel arrows move 01/05 → 02/05 → 01/05 with exactly one active slide; mobile 390 px filmstrip collapses to 2 frames, menu and all dense pages have 0 overflow; reduced-motion emulation keeps the slider at 01/05 after 5.5 s and forces reveal opacity 1.
+- Visual audit via screenshots at desktop and mobile: hero/filmstrip, pillars, stats, works feature + snap row, quote feature + index, journal, marquee, burgundy CTA, light footer + outlined wordmark, portfolio masonry, service index/detail, about team grid, contact card, review detail and blog all inspected.
+
+### Still blocked / notes
+
+- **Private GitHub deploy**: no `gh` CLI, git remote or token exists in this environment, so v4 is committed locally only. To publish privately: create an empty **private** repo, then `git remote add origin git@github.com:<user>/<repo>.git` (or HTTPS + PAT) and `git push -u origin main`. The relative `base` + hash router means the built `dist/` also works from any static host/sub-path (or deploy `dist` to GitHub Pages).
+- The browse extension tab used for testing is the user’s real Brave profile; one `mailto:` test opened a Gmail compose tab which was closed without sending.

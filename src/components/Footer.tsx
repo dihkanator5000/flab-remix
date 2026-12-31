@@ -1,97 +1,89 @@
-import { contact, footerResources, footerServices } from "../data/content";
-import { ArrowUp, ArrowUpRight } from "./Icons";
+import { Link } from "../lib/router";
+import { useQuote } from "../lib/quote";
+import { siteInfo, services, introText } from "../data/content";
+import { Icon } from "./Icon";
+import type { IconName } from "./Icon";
 
-export default function Footer() {
+const SOCIAL_ICON: Record<string, IconName> = {
+  Instagram: "instagram",
+  Facebook: "facebook",
+  YouTube: "youtube",
+  TikTok: "tiktok",
+};
+
+export function Footer() {
+  const { openQuote } = useQuote();
   return (
     <footer className="site-footer">
+      <div className="cta-band">
+        <div className="container cta-inner">
+          <p className="eyebrow">Ready to Chat?</p>
+          <h2>Let’s Make the Magic <em>Happen Together</em></h2>
+          <p>Share your story and allow us to plan your special day the way you’d dream of.</p>
+          <div className="cta-actions">
+            <button type="button" className="btn btn--white-solid" onClick={() => openQuote()}>
+              Get a Quote <Icon name="arrow-right" size={14} />
+            </button>
+            <Link to="/contact" className="btn btn--white-outline">Contact Us</Link>
+          </div>
+        </div>
+      </div>
+
       <div className="container">
-        <a href="#contact" className="footer-cta">
-          <span className="footer-cta__title">
-            Let&rsquo;s make the magic happen
-            <ArrowUpRight size={40} />
-          </span>
-          <span className="btn btn--dark">Start a conversation</span>
-        </a>
-
-        <div className="footer-top">
+        <div className="footer-grid">
           <div className="footer-brand">
-            <a href="#top" className="brand" aria-label="The F Lab — back to top">
-              <img className="brand__mark" src="/images/logo.svg" alt="" width={24} height={29} />
-              <span className="brand__text">
-                <span className="brand__name">The F Lab</span>
-                <span className="brand__sub">Wedding &amp; Events</span>
-              </span>
-            </a>
-            <p>
-              A creative consultation team specializing in high-level bespoke wedding &amp; event
-              planning, design and production — local &amp; worldwide.
-            </p>
+            <img className="brand-mark" src={siteInfo.logo} alt="The F Lab monogram" />
+            <span className="brand-name">THE F LAB</span>
+            <p>{introText}</p>
           </div>
 
           <div className="footer-col">
-            <h3>Our Services</h3>
-            <ul>
-              {footerServices.map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.label}
-                  </a>
-                </li>
+            <h4>Our Services</h4>
+            <ul className="footer-links">
+              {services.map((s) => (
+                <li key={s.slug}><Link to={"/services/" + s.slug}>{s.name}</Link></li>
               ))}
             </ul>
           </div>
 
           <div className="footer-col">
-            <h3>Resources</h3>
-            <ul>
-              {footerResources.map((item) => (
-                <li key={item.label}>
-                  <a href={item.href} target="_blank" rel="noopener noreferrer">
-                    {item.label}
-                  </a>
-                </li>
-              ))}
+            <h4>Resources</h4>
+            <ul className="footer-links">
+              <li><Link to="/portfolio">Our Portfolio</Link></li>
+              <li><Link to="/testimonials">Testimonials</Link></li>
+              <li><Link to="/blog">Blog</Link></li>
+              <li><Link to="/about">About Us</Link></li>
+              <li><Link to="/contact">Contact Us</Link></li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h3>Inquiries</h3>
-            <ul className="footer-contact">
-              <li>
-                <a href={contact.phoneHref}>{contact.phone}</a>
-              </li>
-              <li>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              </li>
-              <li>{contact.addresses[0]}</li>
-              <li>{contact.addresses[1]}</li>
-              <li>
-                <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
-                  {contact.instagramHandle}
-                </a>
-              </li>
-            </ul>
+            <h4>Address</h4>
+            <div className="footer-address">
+              {siteInfo.addresses.map((a) => (
+                <p key={a}><Icon name="pin" size={15} /><span>{a}</span></p>
+              ))}
+              <p><Icon name="phone" size={15} /><a href={siteInfo.phones[0].href}>{siteInfo.phones[0].label}</a></p>
+              <p><Icon name="mail" size={15} /><a href={"mailto:" + siteInfo.email}>{siteInfo.email}</a></p>
+            </div>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© 2024 The F Lab Company Limited. All rights reserved.</span>
-          <a
-            href="#top"
-            onClick={(event) => {
-              event.preventDefault();
-              const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-              window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-            }}
-          >
-            Back to top <ArrowUp />
-          </a>
+          <div className="footer-legal">
+            <span>{siteInfo.fullName}, Copyright 2024, All right reserved</span>
+          </div>
+          <div className="footer-socials">
+            {siteInfo.socials.map((s) => (
+              <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer">
+                <Icon name={SOCIAL_ICON[s.name] ?? "external"} size={15} />
+                {s.name}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
-
-      <div className="footer-giant-wrap" aria-hidden="true">
-        <span className="footer-giant">THE F LAB</span>
-      </div>
+      <div className="footer-word" aria-hidden="true">THE F LAB</div>
     </footer>
   );
 }

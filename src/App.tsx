@@ -1,45 +1,59 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Introduction from "./components/Introduction";
-import Team from "./components/Team";
-import Stats from "./components/Stats";
-import Vision from "./components/Vision";
-import Tailored from "./components/Tailored";
-import Works from "./components/Works";
-import Services from "./components/Services";
-import Testimonials from "./components/Testimonials";
-import Cta from "./components/Cta";
-import Blog from "./components/Blog";
-import About from "./components/About";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
-import { useReveal } from "./hooks/useReveal";
+import { RouterProvider, useRouter, matchRoute } from "./lib/router";
+import { QuoteProvider } from "./lib/quote";
+import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
+import { QuoteDrawer } from "./components/QuoteDrawer";
+import { Home } from "./pages/Home";
+import { Portfolio } from "./pages/Portfolio";
+import { Services } from "./pages/Services";
+import { ServiceDetail } from "./pages/ServiceDetail";
+import { About } from "./pages/About";
+import { Contact } from "./pages/Contact";
+import { Testimonials } from "./pages/Testimonials";
+import { ReviewDetail } from "./pages/ReviewDetail";
+import { Blog } from "./pages/Blog";
+import { PostDetail } from "./pages/PostDetail";
+import { NotFound } from "./pages/NotFound";
+
+function Main() {
+  const { path } = useRouter();
+  const route = matchRoute(path);
+  switch (route.name) {
+    case "home": return <Home />;
+    case "portfolio": return <Portfolio />;
+    case "services": return <Services />;
+    case "service": return <ServiceDetail slug={route.params.slug} />;
+    case "about": return <About />;
+    case "contact": return <Contact />;
+    case "testimonials": return <Testimonials />;
+    case "review": return <ReviewDetail slug={route.params.slug} />;
+    case "blog": return <Blog />;
+    case "post": return <PostDetail slug={route.params.slug} />;
+    default: return <NotFound />;
+  }
+}
 
 export default function App() {
-  useReveal();
-
   return (
-    <>
-      <a className="skip-link" href="#top">
-        Skip to content
-      </a>
-      <Navbar />
-      <main id="top" tabIndex={-1}>
-        <Hero />
-        <Introduction />
-        <Team />
-        <Stats />
-        <Vision />
-        <Tailored />
-        <Works />
-        <Services />
-        <Testimonials />
-        <Cta />
-        <Blog />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
-    </>
+    <RouterProvider>
+      <QuoteProvider>
+        <button
+          type="button"
+          className="skip-link"
+          onClick={() => {
+            const main = document.getElementById("main");
+            main?.focus();
+          }}
+        >
+          Skip to content
+        </button>
+        <Navbar />
+        <main id="main" tabIndex={-1}>
+          <Main />
+        </main>
+        <Footer />
+        <QuoteDrawer />
+      </QuoteProvider>
+    </RouterProvider>
   );
 }

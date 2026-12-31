@@ -1,5 +1,6 @@
 import { contact, links } from "../data/content";
 import { ArrowRight } from "./Icons";
+import BlurWords from "./BlurWords";
 
 const socials = [
   { label: "Instagram", href: contact.instagram },
@@ -18,7 +19,7 @@ export default function Contact() {
               <span className="section-meta__idx">11</span>
               <span>Contact Us</span>
             </div>
-            <h2 className="display-2">Let&rsquo;s Talk About Your Dream Wedding Today!</h2>
+            <h2 className="display-2"><BlurWords text="Let's Talk About Your Dream Wedding Today!" /></h2>
             <p className="lead">
               Share your story and allow us to plan your special day the way you&rsquo;d dream
               of.

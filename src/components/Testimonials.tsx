@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { links, testimonials } from "../data/content";
 import { ArrowRight, ArrowUpRight } from "./Icons";
+import BlurWords from "./BlurWords";
 
 const delay = (ms: number): CSSProperties =>
   ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -14,7 +15,7 @@ export default function Testimonials() {
             <span className="section-meta__idx">07</span>
             <span>Testimonials</span>
           </div>
-          <h2 className="display-2">Our Happy Clients</h2>
+          <h2 className="display-2"><BlurWords text="Our Happy Clients" /></h2>
           <p className="lead">
             With more than 8 years of experience in our hands, we can deliver the best
             services.

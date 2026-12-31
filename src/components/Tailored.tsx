@@ -1,5 +1,6 @@
 import { links } from "../data/content";
 import { ArrowRight } from "./Icons";
+import BlurWords from "./BlurWords";
 
 export default function Tailored() {
   return (
@@ -10,7 +11,7 @@ export default function Tailored() {
             <span className="section-meta__idx">04</span>
             <span>Bespoke Approach</span>
           </div>
-          <h2 className="display-2">Tailored to You</h2>
+          <h2 className="display-2"><BlurWords text="Tailored to You" /></h2>
           <p className="quote-band__text">
             It&rsquo;s our biggest honor and privilege to turn our clients&rsquo; dreams into
             everlasting memories.

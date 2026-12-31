@@ -1,10 +1,18 @@
 import { contact, footerResources, footerServices } from "../data/content";
-import { ArrowUp } from "./Icons";
+import { ArrowUp, ArrowUpRight } from "./Icons";
 
 export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <a href="#contact" className="footer-cta">
+          <span className="footer-cta__title">
+            Let&rsquo;s make the magic happen
+            <ArrowUpRight size={40} />
+          </span>
+          <span className="btn btn--dark">Start a conversation</span>
+        </a>
+
         <div className="footer-top">
           <div className="footer-brand">
             <a href="#top" className="brand" aria-label="The F Lab — back to top">
@@ -15,8 +23,8 @@ export default function Footer() {
               </span>
             </a>
             <p>
-              A creative consultation team specializing in high-level bespoke wedding &amp;
-              event planning, design and production — local &amp; worldwide.
+              A creative consultation team specializing in high-level bespoke wedding &amp; event
+              planning, design and production — local &amp; worldwide.
             </p>
           </div>
 
@@ -79,6 +87,10 @@ export default function Footer() {
             Back to top <ArrowUp />
           </a>
         </div>
+      </div>
+
+      <div className="footer-giant-wrap" aria-hidden="true">
+        <span className="footer-giant">THE F LAB</span>
       </div>
     </footer>
   );

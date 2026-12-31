@@ -1,5 +1,6 @@
 import { links } from "../data/content";
 import { ArrowRight } from "./Icons";
+import BlurWords from "./BlurWords";
 
 const tags = ["Planning", "Management", "Design", "Production"];
 
@@ -29,7 +30,7 @@ export default function Team() {
               <span className="section-meta__idx">02</span>
               <span>Our Team</span>
             </div>
-            <h2 className="display-2">Our Incredible Team</h2>
+            <h2 className="display-2"><BlurWords text="Our Incredible Team" /></h2>
             <p className="lead">
               Behind each &amp; every beautiful moment is our talented and passionate team.
               We all have unique perspectives &amp; expertise.

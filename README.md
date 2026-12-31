@@ -1,6 +1,6 @@
 # The F Lab — Editorial Brand-Book Remix
 
-A React + Vite remix of [theflab.co](https://www.theflab.co/) (The F Lab — Wedding & Events Planner, Hanoi & Ho Chi Minh City), art-directed as a **luxury editorial brand book**.
+A React + Vite remix of [theflab.co](https://www.theflab.co/) (The F Lab — Wedding & Events Planner, Hanoi & Ho Chi Minh City), art-directed as a **luxury editorial brand book**. The current **v3** pass keeps the editorial voice but replaces the rounded/pill language with **sharp geometry, liquid-glass surfaces, pointer 3D tilt and kinetic type** — see [“v3 interaction layer”](#v3-interaction-layer-sharp--liquid-glass--3d).
 
 **Design inputs**
 
@@ -18,18 +18,36 @@ A React + Vite remix of [theflab.co](https://www.theflab.co/) (The F Lab — Wed
 | Display | Playfair Display (500 / 400 italic accents) |
 | Body | Outfit 300–600 |
 | Labels | IBM Plex Mono, uppercase, tracked `.18em` |
-| Surfaces | Flat rounded cards (`14px` / `22px`), hairline borders, soft long shadows |
+| Surfaces | Sharp corners (`2–6px`, no pills), flat paper cards + real liquid-glass panels, hairline borders, tinted long shadows |
 | Layout | 1160px editorial container, centered single-column where it suits, asymmetric 2-col splits elsewhere |
-| Motion | Scroll reveals (`IntersectionObserver`), carousel cross-fade + gentle Ken Burns, soft hovers — all disabled/honoured under `prefers-reduced-motion` |
+| Motion | Blur-fade word reveals, container text flip, count-up stats, 3D pointer tilt + glare, drag/swipe carousel with a liquid-glass dock, scroll reveals — all disabled/honoured under `prefers-reduced-motion` |
 
 ## Page structure (`src/components/`)
 
-`Navbar` → `Hero` (5-slide carousel) → `Introduction` (01) → `Team` (02) → `Vision` (03) → `Tailored` (04) → `Works` (05) → `Services` (06) → `Testimonials` (07) → `Cta` (08) → `Blog` (09) → `About` (10) → `Contact` (11) → `Footer`.
+`Navbar` → `Hero` (5-slide carousel) → `Introduction` (01) → `Team` (02) → `Stats` (number ticker band) → `Vision` (03) → `Tailored` (04) → `Works` (05) → `Services` (06) → `Testimonials` (07) → `Cta` (08) → `Blog` (09) → `About` (10) → `Contact` (11) → `Footer`.
 
 - `src/data/content.ts` — single source of truth for copy, links, images, services, works, posts, testimonials.
-- `src/hooks/useReveal.ts`, `src/hooks/usePrefersReducedMotion.ts`
+- `src/hooks/useReveal.ts` (scroll reveal + scroll-past sweep), `src/hooks/usePrefersReducedMotion.ts`, `src/hooks/useInView.ts`, `src/hooks/useTilt.ts`
 - `src/components/Icons.tsx` — stroke icon set (no emoji icons).
-- `src/index.css` — the full design system.
+- `src/components/LiquidGlass.tsx` — SVG-displacement liquid glass (adapted from the Aceternity registry); `FlipWords.tsx`, `BlurWords.tsx`, `StatTicker.tsx`, `Stats.tsx`.
+- `src/index.css` — the full design system (sharp tokens, glass, tilt, kinetic type, giant footer).
+
+## v3 interaction layer (sharp × liquid glass × 3D)
+
+The second redesign pass follows the requested Aceternity references while keeping the real content and the editorial palette.
+
+- **Sharp shape language.** Every pill/circle is gone: buttons, chips, tags, socials, arrows, dots and cards use a `2–6px` radius (`--r-xs … --r-lg`); icon buttons are squares.
+- **Liquid glass** (`components/LiquidGlass.tsx`, adapted from the Aceternity `liquid-glass` registry). A Snell's-law displacement map is generated on a canvas and applied as an SVG `backdrop-filter: url(#id)` with chromatic aberration + frost. Chromium refracts; Safari/Firefox get a frosted panel; `prefers-reduced-transparency` gets an opaque one. Used on the carousel control dock, the intro location badge and the CTA panel over a photo.
+- **3D card effect** (`hooks/useTilt.ts` + `.tilt` / `.tilt__glare`). Works and service cards rotate on pointer position with a tracked glare and inner-image parallax (`--mx/--my/--px/--py`); disabled for touch pointers and reduced motion.
+- **Container text flip** (`components/FlipWords.tsx`): the hero cycles the five real service names with a 3D blur flip and a width-morphing mask.
+- **Blur-fade-in text** (`components/BlurWords.tsx`): headings stagger in word-by-word from blurred/lowered states (the hero runs immediately, section headings on scroll).
+- **Number ticker** (`components/StatTicker.tsx` + `Stats.tsx`): `8+ / 02 / 05` count up with an ease-out quart when the band enters view; the fourth cell is the real “Local & worldwide” line.
+- **Carousel upgrade:** directional drag/swipe (46px threshold) plus arrows/dots/keyboard, a liquid-glass control dock, caption + counter, stable autoplay that pauses on hover/focus and is fully off under reduced motion.
+- **Navbar dark shadow:** the blurred bar gains a deep espresso shadow + hairline after scroll; a dark mono top utility bar was added; an IntersectionObserver scrollspy (with top/bottom edge fallbacks) marks the current section; the mobile overlay keeps Escape-to-close and scroll lock.
+- **Footer big text:** a giant outlined `THE F LAB` wordmark (`clamp(3.1rem, 13.6vw, 12.5rem)`, stroke → fill on hover) plus a large serif CTA row.
+- **Skip link** and a focusable `main#top` target for keyboard users.
+
+New files: `components/{LiquidGlass,FlipWords,BlurWords,StatTicker,Stats}.tsx` and `hooks/{useInView,useTilt}.ts`.
 
 ## Scripts
 
@@ -62,3 +80,13 @@ npm run lint     # oxlint
 - `npm run build` — passes (`tsc -b` + Vite, 34 modules).
 - `npm run lint` — passes (oxlint, 0 warnings).
 - Live page: `h1Count: 1`, desktop nav visible, 0 broken images after scrolling all sections, no horizontal overflow, mobile menu opens/closes via Escape and restores body scroll, carousel next/prev advances, all `href`s are real or in-page anchors.
+
+### v3 verification (live browser, 1440×900 + 390×844 emulation)
+
+- `npm run build` passes (41 modules; CSS 34.0 kB / JS 264.2 kB) and `npm run lint` passes — the only warnings are intentional `set-state-in-effect` sync for ResizeObserver / IntersectionObserver / rAF / matchMedia.
+- All three `.liquid-glass` surfaces report `data-refract="true"` with a live SVG filter and a `backdrop-filter: url(#…)` in Chromium.
+- The tilt handler writes `perspective(…) rotateX(…) rotateY(…)` plus parallax custom properties on pointer move; 12 tilt cards (6 works + 6 services).
+- The ticker settles on `8 / 02 / 05`; the hero flip word cycles; 12 heading groups / 43 word spans use blur-fade.
+- Reduced-motion emulation: autoplay does not advance past the 6.5 s window, all 37 reveal nodes and blur words are visible, and manual Next still advances the slide.
+- Mobile 390 px: the topbar fits with no overflow, the hero is single-column, the glass dock is 329 px wide, the overlay opens with 7 links + scroll lock and closes on link tap (`#works` top ≈ 98 px under the header).
+- A full scroll-through produced **0 console errors**, **0 broken images** and **no horizontal overflow** at 1440 px or 390 px; the scrollspy reaches `Contact Us` at the page bottom.

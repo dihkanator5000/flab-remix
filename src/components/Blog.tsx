@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { links, posts } from "../data/content";
 import { ArrowRight, ArrowUpRight } from "./Icons";
+import BlurWords from "./BlurWords";
 
 const delay = (ms: number): CSSProperties =>
   ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -14,7 +15,7 @@ export default function Blog() {
             <span className="section-meta__idx">09</span>
             <span>Blog</span>
           </div>
-          <h2 className="display-2">Stay Updated</h2>
+          <h2 className="display-2"><BlurWords text="Stay Updated" /></h2>
           <p className="lead">
             Inspiration, tips and stories from weddings and events across Vietnam.
           </p>

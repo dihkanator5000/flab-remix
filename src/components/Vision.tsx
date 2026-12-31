@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { links } from "../data/content";
 import { ArrowRight } from "./Icons";
+import BlurWords from "./BlurWords";
 
 const delay = (ms: number): CSSProperties =>
   ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
@@ -15,11 +16,7 @@ export default function Vision() {
               <span className="section-meta__idx">03</span>
               <span>Our Vision</span>
             </div>
-            <h2 className="display-2">
-              Global Taste,
-              <br />
-              Local Expertise
-            </h2>
+            <h2 className="display-2"><BlurWords text="Global Taste, Local Expertise" /></h2>
             <p className="vision__quote">
               Our vision is to create memories that last for a lifetime while staying
               relevant to cultural and current trends.

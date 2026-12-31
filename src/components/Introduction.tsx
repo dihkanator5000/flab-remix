@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { links } from "../data/content";
 import { ArrowRight } from "./Icons";
+import { LiquidGlass } from "./LiquidGlass";
 
 const delay = (ms: number, extra?: CSSProperties): CSSProperties =>
   ({ "--reveal-delay": `${ms}ms`, ...extra }) as CSSProperties;
@@ -46,10 +47,17 @@ export default function Introduction() {
                 <span>Fig. 01</span>
               </figcaption>
             </figure>
-            <div className="badge-card" aria-hidden="true">
+            <LiquidGlass
+              className="badge-glass"
+              radius={3}
+              tint={0.72}
+              bevelDepth={10}
+              scale={26}
+              aria-hidden="true"
+            >
               <img src="/images/logo.svg" alt="" width={16} height={20} />
               <span>Hanoi — Ho Chi Minh City</span>
-            </div>
+            </LiquidGlass>
           </div>
         </div>
       </div>

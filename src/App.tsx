@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Introduction from "./components/Introduction";
 import Team from "./components/Team";
+import Stats from "./components/Stats";
 import Vision from "./components/Vision";
 import Tailored from "./components/Tailored";
 import Works from "./components/Works";
@@ -19,11 +20,15 @@ export default function App() {
 
   return (
     <>
+      <a className="skip-link" href="#top">
+        Skip to content
+      </a>
       <Navbar />
-      <main id="top">
+      <main id="top" tabIndex={-1}>
         <Hero />
         <Introduction />
         <Team />
+        <Stats />
         <Vision />
         <Tailored />
         <Works />

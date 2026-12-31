@@ -3,6 +3,8 @@ import { useQuote } from "../lib/quote";
 import { siteInfo, services, introText } from "../data/content";
 import { Icon } from "./Icon";
 import type { IconName } from "./Icon";
+import { FooterWord } from "./motion/FooterWord";
+import { requestScrollTop } from "../lib/scroll";
 
 const SOCIAL_ICON: Record<string, IconName> = {
   Instagram: "instagram",
@@ -72,6 +74,9 @@ export function Footer() {
         <div className="footer-bottom">
           <div className="footer-legal">
             <span>{siteInfo.fullName}, Copyright 2024, All right reserved</span>
+            <button type="button" className="footer-top" onClick={() => requestScrollTop(true)}>
+              Back to top <Icon name="arrow-up" size={13} />
+            </button>
           </div>
           <div className="footer-socials">
             {siteInfo.socials.map((s) => (
@@ -83,7 +88,7 @@ export function Footer() {
           </div>
         </div>
       </div>
-      <div className="footer-word" aria-hidden="true">THE F LAB</div>
+      <FooterWord />
     </footer>
   );
 }

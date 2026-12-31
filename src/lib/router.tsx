@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode, MouseEvent, AnchorHTMLAttributes } from "react";
+import { requestScrollTop } from "./scroll";
 
 interface RouterValue {
   path: string;
@@ -20,7 +21,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const onHash = () => {
       setPath(readPath());
-      window.scrollTo(0, 0);
+      requestScrollTop(false);
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
@@ -29,7 +30,7 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   const navigate = useCallback((to: string) => {
     const target = to.startsWith("/") ? to : "/" + to;
     if (readPath() === target) {
-      window.scrollTo(0, 0);
+      requestScrollTop(false);
       return;
     }
     window.location.hash = target;

@@ -1,6 +1,6 @@
 # The F Lab — Editorial Brand-Book Remix
 
-A React + Vite remix of [theflab.co](https://www.theflab.co/) (The F Lab — Wedding & Events Planner, Hanoi & Ho Chi Minh City), art-directed as a **luxury editorial brand book**. The current **v4** pass rebuilds the app around the **real theflab.co brand system**: the site’s actual palette/type, its exact 5-slide × 4-image crossfade filmstrip, and a dependency-free hash router with **29 real internal pages** (portfolio, 5 services, 10 client reviews, 6 journal posts, about, contact). See [“v4 — the real-brand rebuild”](#v4--the-real-brand-rebuild-2026-12-31) below. The v1–v3 history (editorial brand-book, then sharp/liquid-glass/3D) is documented further down.
+A React + Vite remix of theflab.co (The F Lab — Wedding & Events Planner, Hanoi & Ho Chi Minh City), art-directed as a **luxury editorial brand book**. The current **v5** pass adds a GSAP + Lenis motion layer (scroll-triggered reveals, smooth scrolling, magnetic buttons, tilt cards, scrubbed text, count-up stats, and a scroll-driven footer wordmark) and removes every outbound link to the original site. The **v4** pass underneath it rebuilds the app around the **real theflab.co brand system**: the site’s actual palette/type, its exact 5-slide × 4-image crossfade filmstrip, and a dependency-free hash router with **29 real internal pages** (portfolio, 5 services, 10 client reviews, 6 journal posts, about, contact). See [“v4 — the real-brand rebuild”](#v4--the-real-brand-rebuild-2026-12-31) below. The v1–v3 history (editorial brand-book, then sharp/liquid-glass/3D) is documented further down.
 
 **Design inputs**
 
@@ -96,7 +96,7 @@ npm run lint     # oxlint
 
 ## v4 — the real-brand rebuild (2026-12-31)
 
-The brief was explicit: ditch the pastel/ivory v3 palette, use the colors and components from the real https://www.theflab.co/ with a little vibrant contrast, remove explanatory “subtext” copy, replicate the website’s actual carousel, research anti-AI-slop patterns, turn every button into a real internal page, and never invent content — scrape, verify, run and debug.
+The brief was explicit: ditch the pastel/ivory v3 palette, use the colors and components from the real theflab.co with a little vibrant contrast, remove explanatory “subtext” copy, replicate the website’s actual carousel, research anti-AI-slop patterns, turn every button into a real internal page, and never invent content — scrape, verify, run and debug.
 
 ### Research & evidence (outside the repo)
 
@@ -149,3 +149,49 @@ src/
 
 - **Private GitHub deploy**: no `gh` CLI, git remote or token exists in this environment, so v4 is committed locally only. To publish privately: create an empty **private** repo, then `git remote add origin git@github.com:<user>/<repo>.git` (or HTTPS + PAT) and `git push -u origin main`. The relative `base` + hash router means the built `dist/` also works from any static host/sub-path (or deploy `dist` to GitHub Pages).
 - The browse extension tab used for testing is the user’s real Brave profile; one `mailto:` test opened a Gmail compose tab which was closed without sending.
+---
+
+## v5 — motion layer + no outbound original-site links (2026-12-31)
+
+References researched live: reactbits.dev (component gallery: ScrollReveal, BlurText, CountUp, Magnet, TiltedCard, Marquee, InfiniteMenu…), motion-primitives.com (InView, Magnetic, Tilt, TextEffect, InfiniteSlider…), and gsap.com ScrollTrigger/ScrollSmoother docs. Neither ReactBits nor Motion Primitives ships a usable npm runtime package for this stack (`reactbits` is jsrepo copy-in code; the `motion-primitives` npm package is only a CLI), and both assume Tailwind — so their **patterns** were re-implemented in the existing plain-CSS system instead of importing frameworks whose preflight/reset would silently restyle the v4 chrome. Installed for real: `gsap@^3.15.1` and `lenis@^1.3.32`.
+
+Deliberately **not** used: GSAP ScrollSmoother. It transforms its wrapper element, which would become the containing block for `position: fixed` header, quote drawer and lightbox — exactly the class of breakage this pass was asked to avoid. Lenis gives smooth-wheel scrolling on the native scroller with none of that risk.
+
+### The footer animation bug (root cause + fix)
+
+The v4 footer wordmark could never animate, for three stacked reasons:
+
+1. No animation was wired to it at all — computed `animation-name: none`. (The real site's footer signature interaction is the `.footer-underline` width sweep on links, which the v4 markup had dropped entirely.)
+2. The element was `pointer-events: none`, so any hover-based effect pasted onto it would silently never fire.
+3. The first GSAP attempt scrubbed against the word's own top edge reaching `top 42%` — a scroll position past max-scroll, unreachable because the word sits at the document end.
+
+Fix: two stacked layers (`.fw-base` outlined + `.fw-fill` burgundy) inside `.footer-word`, with the fill's `clip-path` scrubbed by ScrollTrigger against the **whole footer** (`top 92%` → `bottom bottom`) so the range is always reachable; plus a real "Back to top" button (the v4 footer had none) that smooth-scrolls through the same scroll-reset event as the router. Verified live: clip goes `inset(100%)` → partial → `inset(0%)` with opacity 0.35 → 1 as the footer enters.
+
+### No links to the original site
+
+Per instruction, every outbound link to theflab.co was removed rather than kept as a "view original" door:
+
+- Lightbox: the `View original case on theflab.co` anchor and its `href` data plumbing (`LightboxItem.href`, Portfolio/ServiceDetail item builders, masonry React key) deleted. Captions still show the real title/category.
+- Portfolio credit line reworded (assets are self-hosted under `public/site/`, not hotlinked).
+- README mentions de-linked to plain text.
+
+Remaining external links are only the real social profiles, `tel:`/`mailto:` contacts, and vendor credits contained in the scraped letters — no `https://…theflab.co` URL exists anywhere in `src/`, `index.html` or the README (grep-verified).
+
+### Motion system (what runs where)
+
+- `src/lib/scroll.ts` — router dispatches `flab:scroll-top` instead of calling `window.scrollTo`; `MotionRoot` routes it through Lenis (`immediate` on nav, smooth for Back-to-top).
+- `src/components/motion/MotionRoot.tsx` — Lenis + GSAP ticker sync (`lenis.on('scroll', ScrollTrigger.update)`), scroll refresh on load/fonts/images, and a MutationObserver that stops Lenis while `menu-lock`/`drawer-lock`/`lightbox-lock` is on `<body>`.
+- `PageMotion.tsx` (keyed by route) — page fade, hero stagger, `ScrollTrigger.batch` reveals for cards/grids across **all 11 page components** (existing `.reveal` wrappers untouched), finishing with `clearProps` so nothing stays transformed/hidden.
+- `interactions.ts` — delegated pointer physics: magnetic pull on primary buttons (`--mx/--my` consumed by `.btn`), subtle 3D tilt on cards/images. Fine-pointer + no-reduced-motion only.
+- `CountUp.tsx` (stats; years >100 stay literal), `ScrubWords.tsx` (Home intro + About lead, word-by-word scrub), `ScrollProgress.tsx` (fixed burgundy bar), `FooterWord.tsx` (above). `styles/motion.css` is imported last.
+- Reduced motion: Lenis off, GSAP scenes skipped, CSS forces end states (footer fill shown, scrub words opaque, progress bar hidden, slider parked).
+
+### Verification evidence (v5)
+
+- `npm run build` passes (72 modules; CSS 55.35 kB/gzip 11.39, JS 483.18 kB/gzip 159.33 — GSAP+Lenis). `npm run lint` exit 0 (known intentional warnings only).
+- Production preview (`:4173`) with real wheel scrolling: progress bar 0 → 0.19 → 0.38 → 0.57 → 0.76 → 1; count-up 0 → final on entry; scrub words 0.16 → 1; footer fill completes at page bottom; Back-to-top returns to y=0; magnetic button transform follows pointer; tilt vars (`--rx/--ry`) set on cards.
+- Drawer lock test: with the quote drawer open the page stayed at y=527 through a 1200px wheel attempt; closing released the lock and scrolling resumed.
+- Full 29-route sweep on the production build: all H1s correct, 0 broken images, 0 overflow, scroll reset to top on navigation, **0 console errors / 0 runtime errors**.
+- Reduced-motion emulation: no Lenis smooth class, progress hidden, stats final, footer fill fully visible, slider stays at 01/05 after 5 s.
+- Mobile 390px spot sweep (home/portfolio/service/review/blog): 0 overflow, 0 broken images.
+- Lightbox re-check after link removal: opens on item 1 with caption "When Two Souls Fall In Love / Destination Wedding", **zero anchors** to the original domain on the page.

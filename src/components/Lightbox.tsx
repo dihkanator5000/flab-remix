@@ -5,7 +5,6 @@ export interface LightboxItem {
   src: string;
   title?: string | null;
   category?: string | null;
-  href?: string | null;
 }
 
 interface LightboxProps {
@@ -65,17 +64,10 @@ export function Lightbox({ items, index, onClose, onIndex }: LightboxProps) {
       )}
       <figure className="lb-figure">
         <img src={item.src} alt={item.title || item.category || "The F Lab wedding work"} />
-        {(item.title || item.category || item.href) && (
+        {(item.title || item.category) && (
           <figcaption className="lb-caption">
             {item.title && <strong>{item.title}</strong>}
             {item.category && <span>{item.category}</span>}
-            {item.href && (
-              <span style={{ display: "block", marginTop: 8 }}>
-                <a href={"https://www.theflab.co" + item.href} target="_blank" rel="noopener noreferrer">
-                  View original case on theflab.co ↗
-                </a>
-              </span>
-            )}
           </figcaption>
         )}
       </figure>

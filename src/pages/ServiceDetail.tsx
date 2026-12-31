@@ -21,7 +21,6 @@ export function ServiceDetail({ slug }: { slug: string }) {
         src: workImages[w.slug] ?? "",
         title: w.title ?? null,
         category: service.name,
-        href: "/portfolio/" + w.slug,
       }))
       .filter((i) => i.src);
   }, [service]);

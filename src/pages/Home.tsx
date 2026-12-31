@@ -3,6 +3,8 @@ import { useQuote } from "../lib/quote";
 import { HeroSlider } from "../components/HeroSlider";
 import { Reveal } from "../components/Reveal";
 import { Icon } from "../components/Icon";
+import { CountUp } from "../components/motion/CountUp";
+import { ScrubWords } from "../components/motion/ScrubWords";
 import { markdownExcerpt } from "../components/Markdown";
 import { postBody } from "../data/bodies";
 import {
@@ -45,7 +47,7 @@ export function Home() {
       <section className="intro-block">
         <div className="container intro-grid">
           <p className="intro-label">Introduction</p>
-          <p className="intro-statement">{introText}</p>
+          <ScrubWords text={introText} className="intro-statement" />
         </div>
       </section>
 
@@ -85,7 +87,7 @@ export function Home() {
           <div className="stats-grid">
             {stats.map((s) => (
               <div className="stat" key={s.label}>
-                <div className="stat-value">{s.value}</div>
+                <div className="stat-value"><CountUp value={s.value} /></div>
                 <div className="stat-label">{s.label}</div>
               </div>
             ))}

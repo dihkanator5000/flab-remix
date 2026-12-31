@@ -43,7 +43,6 @@ export function Portfolio() {
           src: workImages[slug] ?? "",
           title: meta?.title ?? null,
           category: meta?.category ?? null,
-          href: "/portfolio/" + slug,
         };
       }).filter((i) => i.src),
     [metaBySlug],
@@ -85,7 +84,7 @@ export function Portfolio() {
               {items.map((item, i) => (
                 <button
                   type="button"
-                  key={item.href}
+                  key={item.src}
                   className="masonry-item"
                   onClick={() => setLbIndex(i)}
                   aria-label={"View work " + (i + 1) + (item.title ? ": " + item.title : "")}
@@ -102,7 +101,7 @@ export function Portfolio() {
           </Reveal>
 
           <p className="portfolio-note">
-            <span>Photography remains the property of The F Lab and its partner studios; images are loaded from the original theflab.co CDN for this non-commercial remix.</span>
+            <span>Photography remains the property of The F Lab and its partner studios; images are reproduced from the original site for this non-commercial remix.</span>
             <Link to="/services" className="text-link text-link--burgundy">Browse by service <Icon name="arrow-right" size={13} /></Link>
           </p>
         </div>

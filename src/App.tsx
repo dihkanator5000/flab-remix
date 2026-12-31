@@ -3,6 +3,9 @@ import { QuoteProvider } from "./lib/quote";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { QuoteDrawer } from "./components/QuoteDrawer";
+import { MotionRoot } from "./components/motion/MotionRoot";
+import { PageMotion } from "./components/motion/PageMotion";
+import { ScrollProgress } from "./components/motion/ScrollProgress";
 import { Home } from "./pages/Home";
 import { Portfolio } from "./pages/Portfolio";
 import { Services } from "./pages/Services";
@@ -15,9 +18,10 @@ import { Blog } from "./pages/Blog";
 import { PostDetail } from "./pages/PostDetail";
 import { NotFound } from "./pages/NotFound";
 
-function Main() {
+function MainRoute() {
   const { path } = useRouter();
   const route = matchRoute(path);
+
   switch (route.name) {
     case "home": return <Home />;
     case "portfolio": return <Portfolio />;
@@ -33,27 +37,42 @@ function Main() {
   }
 }
 
+function AppShell() {
+  const { path } = useRouter();
+
+  return (
+    <QuoteProvider>
+      <MotionRoot />
+      <ScrollProgress />
+
+      <button
+        type="button"
+        className="skip-link"
+        onClick={() => {
+          const main = document.getElementById("main");
+          main?.focus();
+        }}
+      >
+        Skip to content
+      </button>
+
+      <Navbar />
+
+      <main id="main" tabIndex={-1}>
+        <MainRoute />
+        <PageMotion key={path} />
+      </main>
+
+      <Footer />
+      <QuoteDrawer />
+    </QuoteProvider>
+  );
+}
+
 export default function App() {
   return (
     <RouterProvider>
-      <QuoteProvider>
-        <button
-          type="button"
-          className="skip-link"
-          onClick={() => {
-            const main = document.getElementById("main");
-            main?.focus();
-          }}
-        >
-          Skip to content
-        </button>
-        <Navbar />
-        <main id="main" tabIndex={-1}>
-          <Main />
-        </main>
-        <Footer />
-        <QuoteDrawer />
-      </QuoteProvider>
+      <AppShell />
     </RouterProvider>
   );
 }

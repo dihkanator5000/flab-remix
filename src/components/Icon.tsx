@@ -1,7 +1,7 @@
 import type { ReactNode, SVGProps } from "react";
 
 export type IconName =
-  | "menu" | "close" | "arrow-right" | "arrow-left" | "arrow-up-right"
+  | "menu" | "close" | "arrow-right" | "arrow-left" | "arrow-up" | "arrow-up-right"
   | "check" | "copy" | "phone" | "mail" | "pin" | "chevron-down"
   | "external" | "instagram" | "facebook" | "youtube" | "tiktok";
 
@@ -10,6 +10,7 @@ const PATHS: Record<IconName, ReactNode> = {
   close: <path d="M18 6 6 18M6 6l12 12" />,
   "arrow-right": <path d="M5 12h14M13 6l6 6-6 6" />,
   "arrow-left": <path d="M19 12H5M11 18l-6-6 6-6" />,
+  "arrow-up": <path d="M12 19V5M6 11l6-6 6 6" />,
   "arrow-up-right": <path d="M7 17 17 7M8 7h9v9" />,
   check: <path d="M20 6 9 17l-5-5" />,
   copy: (

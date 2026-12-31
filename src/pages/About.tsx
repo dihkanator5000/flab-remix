@@ -1,6 +1,7 @@
 import { Link } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
+import { ScrubWords } from "../components/motion/ScrubWords";
 import { aboutContent, teamMembers, favoriteWorks } from "../data/content";
 import { teamImages } from "../data/siteAssets";
 
@@ -28,7 +29,7 @@ export function About() {
       <section className="section--tight" style={{ paddingTop: 0 }}>
         <div className="container about-split">
           <div className="about-body">
-            <p className="about-lead">{aboutContent.lead}</p>
+            <ScrubWords text={aboutContent.lead} className="about-lead" />
             <div className="about-provider">
               <h3>{aboutContent.providerTitle}</h3>
               <p>{aboutContent.providerBody}</p>

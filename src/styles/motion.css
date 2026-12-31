@@ -1,0 +1,131 @@
+/* ============================================================
+   v5 motion layer
+   GSAP ScrollTrigger + Lenis, with ReactBits / Motion-Primitives
+   inspired magnetic, tilt, scrub-text and infinite-motion patterns.
+   This file is intentionally last so it can refine existing classes
+   without rewriting the v4 brand system.
+   ============================================================ */
+
+/* Lenis smooth-scroll recommended structure */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Thin scroll-progress instrument */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 220;
+  pointer-events: none;
+}
+.scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--burgundy);
+  box-shadow: 0 0 16px rgba(128, 0, 32, 0.42);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+body.menu-lock .scroll-progress,
+body.drawer-lock .scroll-progress,
+body.lightbox-lock .scroll-progress { opacity: 0; }
+
+/* Scroll-scrub word reveal (ReactBits ScrollReveal / Motion TextEffect idea) */
+.scrub-word {
+  display: inline-block;
+  white-space: pre;
+  will-change: opacity, transform, filter;
+}
+
+/* Pointer tilt cards. Variables are written by event delegation. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    --lift: 0px;
+    transform:
+      perspective(1100px)
+      rotateX(var(--rx))
+      rotateY(var(--ry))
+      translateY(var(--lift));
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .tilt-card:hover { --lift: -5px; }
+  .masonry-item.tilt-card:hover,
+  .g-item.tilt-card:hover,
+  .about-gallery-strip > div.tilt-card:hover,
+  .pillar-media .img-frame.tilt-card:hover { --lift: 0px; }
+  .masonry-item.tilt-card,
+  .g-item.tilt-card,
+  .about-gallery-strip > div.tilt-card {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Footer word: the old node was decorative and pointer-events:none, so a
+   direct hover animation could never fire. The replacement is scroll-driven
+   and uses two stacked layers for a reliable fill effect. */
+.footer-word {
+  display: grid;
+  justify-content: center;
+  align-items: end;
+  position: relative;
+}
+.footer-word .fw-layer {
+  grid-area: 1 / 1;
+  display: block;
+  white-space: nowrap;
+}
+.footer-word .fw-fill {
+  color: var(--burgundy);
+  -webkit-text-stroke: 0;
+  clip-path: inset(100% 0 0 0);
+}
+
+.footer-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 18px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.35s var(--ease);
+}
+.footer-top svg { transition: transform 0.35s var(--ease); }
+.footer-top:hover {
+  color: var(--burgundy);
+  border-bottom-color: var(--burgundy);
+  transform: translateY(-2px);
+}
+.footer-top:hover svg { transform: translateY(-3px); }
+
+/* Reduced motion: leave content fully visible and static. GSAP is also
+   disabled in JS; these rules cover the CSS-driven pieces. */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  .scrub-word {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .footer-word .fw-fill { clip-path: inset(0 0 0 0) !important; }
+  .tilt-card { transform: none !important; }
+  .footer-top:hover { transform: none; }
+  .footer-top:hover svg { transform: none; }
+}

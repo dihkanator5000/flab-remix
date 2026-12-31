@@ -1,6 +1,6 @@
 # The F Lab — Editorial Brand-Book Remix
 
-A React + Vite remix of theflab.co (The F Lab — Wedding & Events Planner, Hanoi & Ho Chi Minh City), art-directed as a **luxury editorial brand book**. The current **v5** pass adds a GSAP + Lenis motion layer (scroll-triggered reveals, smooth scrolling, magnetic buttons, tilt cards, scrubbed text, count-up stats, and a scroll-driven footer wordmark) and removes every outbound link to the original site. The **v4** pass underneath it rebuilds the app around the **real theflab.co brand system**: the site’s actual palette/type, its exact 5-slide × 4-image crossfade filmstrip, and a dependency-free hash router with **29 real internal pages** (portfolio, 5 services, 10 client reviews, 6 journal posts, about, contact). See [“v4 — the real-brand rebuild”](#v4--the-real-brand-rebuild-2026-12-31) below. The v1–v3 history (editorial brand-book, then sharp/liquid-glass/3D) is documented further down.
+A React + Vite remix of theflab.co (The F Lab — Wedding & Events Planner, Hanoi & Ho Chi Minh City), art-directed as a **luxury editorial brand book**. The current **v6** pass ports five ReactBits components (CircularGallery, CircularCarousel, GlassSurface, StaggeredMenu, ScrollReveal) as accessible DOM mechanics and pushes the typography bold — outlined italic title words, larger display sizes, scrub-revealed headings. The **v5** pass underneath adds a GSAP + Lenis motion layer (scroll-triggered reveals, smooth scrolling, magnetic buttons, tilt cards, scrubbed text, count-up stats, and a scroll-driven footer wordmark) and removes every outbound link to the original site. The **v4** pass underneath it rebuilds the app around the **real theflab.co brand system**: the site’s actual palette/type, its exact 5-slide × 4-image crossfade filmstrip, and a dependency-free hash router with **29 real internal pages** (portfolio, 5 services, 10 client reviews, 6 journal posts, about, contact). See [“v4 — the real-brand rebuild”](#v4--the-real-brand-rebuild-2026-12-31) below. The v1–v3 history (editorial brand-book, then sharp/liquid-glass/3D) is documented further down.
 
 **Design inputs**
 
@@ -195,3 +195,32 @@ Remaining external links are only the real social profiles, `tel:`/`mailto:` con
 - Reduced-motion emulation: no Lenis smooth class, progress hidden, stats final, footer fill fully visible, slider stays at 01/05 after 5 s.
 - Mobile 390px spot sweep (home/portfolio/service/review/blog): 0 overflow, 0 broken images.
 - Lightbox re-check after link removal: opens on item 1 with caption "When Two Souls Fall In Love / Destination Wedding", **zero anchors** to the original domain on the page.
+---
+
+## v6 — ReactBits ports + bold typography (2026-12-31)
+
+All five requested ReactBits components were researched live on reactbits.dev (demos + Code tabs) and ported as mechanics, not pasted wholesale — their current builds are a 40 KB WebGL canvas (CircularGallery), a 228 KB canvas physics engine (GlassSurface), a 32 KB ring (CircularCarousel), a GSAP timeline menu (StaggeredMenu) and a GSAP scrub text reveal (ScrollReveal). What shipped instead, in this stack's idiom:
+
+- **CircularGallery → replaces the About gallery strip.** DOM 3D cylinder (`src/components/motion/CircularGallery.tsx`): drag with momentum, mouse-wheel and arrow-key rotation, tab-focus rotates the card to front, snap-to-card, edge fade mask, front-card label in big serif. Activating the front card opens the existing Lightbox (About gained one). Its intro-settle tween initially got cancelled by resize-effect churn (ring stuck at exactly −61.2°); fixed by making the intro/wheel effect mount-once and driving all animation through refs.
+- **CircularCarousel → replaces the Home marquee filmstrip.** Compact cylinder preset port (`CircularCarousel.tsx`): idle drift autoplay (paused on hover/focus/drag), momentum drag + snap, click-to-focus side cards, front card navigates to `/portfolio`, prev/next buttons, digit-reel counter (01–14) with a polite live region. Giant outlined "Wedding & Events" sits behind the ring.
+- **GlassSurface → quote drawer + contact form card.** Lightweight SVG `feTurbulence`/`feDisplacementMap` backdrop-filter port (`GlassSurface.tsx`) with frosted-blur fallback via `CSS.supports`. The drawer panel is genuinely translucent/distorted over the page while form fields stay solid and readable; body scroll-lock behavior unchanged.
+- **StaggeredMenu → the overlay menu.** Burgundy prelayer sweeps in first (0.1s delay, expo ease), then the white panel; link labels are inner spans masked by the existing overflow-hidden rows and rise/rotate in with 70ms stagger; index numbers fade in behind them; side column and social links stagger up last. Same routes, active state, Escape/burger close and body lock as v4/v5.
+- **ScrollReveal → every page/section heading.** `PageMotion` now splits `.page-title`/`.section-title` text nodes into word spans (inline elements like `<em>` preserved) and scrubs them from opacity 0.14 + blur 6px + rise to full as the heading travels through the viewport, matching ReactBits' default fade/blur recipe.
+
+Deliberate deviations, all in service of the standing rules: ring cards keep the sharp 4px radius (no-pill directive) instead of the demos' rounding; the WebGL/canvas originals became accessible DOM (real buttons/links, keyboard, live regions); brand type (Playfair/Poppins/Be Vietnam Pro) kept — no new fonts for the experiment.
+
+### Bold typography experiment
+
+- Hero title up to `clamp(56px, 10vw, 138px)`; page titles `clamp(48px, 8vw, 108px)`; section titles `clamp(40px, 6.6vw, 90px)`; stats to 76px; menu links to `clamp(38px, 7vw, 82px)`.
+- Italic `<em>` words in page/section titles now render as **outlined burgundy stroke on transparent fill** (`-webkit-text-stroke`, `@supports` fallback keeps solid burgundy) — verified visually: solid ink + outlined italic reads editorial-bold without new copy.
+- Headings scrub word-by-word (above), giant outlined words behind the carousel ring and in the footer/CTA (v5).
+
+### Verification evidence (v6)
+
+- `npm run build` passes (76 modules; CSS 62.42 kB/gzip 12.66, JS 493.91 kB/gzip 163.07). `npm run lint` exit 0 (known warnings only, incl. memoization notes on the ring callbacks).
+- Carousel: 14 cards, drift confirmed by ring angle + live region (Frame 5 → 4 over 3.4s idle), Next/Prev buttons step Frame 9 → 10 → 9 with real mouse clicks, front card click navigates to `#/portfolio`.
+- Gallery: 5 cards, intro settles to 0° after the fix, ArrowRight rotates front card, drag rotates + snaps, front-card activation opens Lightbox at the matching index (03/05) with zero outbound anchors.
+- Menu: prelayer + panel open, masked stagger completes, link click navigates and closes; drawer: glass backdrop computed `url("#glass-distortion-…")` with visible displacement in screenshot, 5 form fields intact, lock releases on close.
+- Heading scrub: mid-scroll word opacities [0.47, 0.38, 0.29, 0.21] → all 1 after scrolling through.
+- Reduced motion: carousel angle frozen at 0° over 2.6s, gallery at 0°, menu animations `none`.
+- Mobile 390px: home/about/services/review routes 0px overflow, 0 broken images. Full 29-route production sweep: 0 failures, 0 console/runtime errors.

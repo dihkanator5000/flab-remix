@@ -2,6 +2,7 @@ import { Link } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { QuoteForm } from "../components/QuoteForm";
 import { Reveal } from "../components/Reveal";
+import { GlassSurface } from "../components/motion/GlassSurface";
 import { siteInfo } from "../data/content";
 
 export function Contact() {
@@ -71,11 +72,11 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={120}>
-            <div className="contact-form-card">
+            <GlassSurface className="contact-form-card">
               <h2>Send your story</h2>
               <p className="cf-sub">Fields marked * are required. Your message is composed in your own email app.</p>
               <QuoteForm />
-            </div>
+            </GlassSurface>
           </Reveal>
         </div>
       </section>

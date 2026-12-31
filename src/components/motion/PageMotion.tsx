@@ -8,7 +8,6 @@ gsap.registerPlugin(ScrollTrigger);
 const HERO_SELECTOR = [
   ".breadcrumbs",
   ".page-hero .eyebrow",
-  ".page-title",
   ".page-hero-lead",
   ".page-hero-meta",
   ".page-hero-actions",
@@ -43,6 +42,35 @@ const REVEAL_SELECTOR = [
   ".quote-feature",
   ".journal-feature",
 ].join(",");
+
+
+function splitHeadingWords(root: HTMLElement): HTMLElement[] {
+  if (root.querySelector(".sr-word")) return [];
+  const walk = (node: Node): void => {
+    Array.from(node.childNodes).forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) {
+        const text = child.textContent || "";
+        const frag = document.createDocumentFragment();
+        text.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(" "));
+          } else {
+            const span = document.createElement("span");
+            span.className = "sr-word";
+            span.textContent = part;
+            frag.appendChild(span);
+          }
+        });
+        child.parentNode?.replaceChild(frag, child);
+      } else if (child.nodeType === Node.ELEMENT_NODE) {
+        walk(child);
+      }
+    });
+  };
+  walk(root);
+  return Array.from(root.querySelectorAll<HTMLElement>(".sr-word"));
+}
 
 export function PageMotion() {
   useEffect(() => {
@@ -105,6 +133,29 @@ export function PageMotion() {
           },
         });
       }
+
+      // ScrollReveal: page/section headings unblur word by word on scroll.
+      root.querySelectorAll<HTMLElement>(".page-title, .section-title").forEach((heading) => {
+        const pieces = splitHeadingWords(heading);
+        if (pieces.length === 0) return;
+        gsap.fromTo(
+          pieces,
+          { opacity: 0.14, y: 12, filter: "blur(6px)" },
+          {
+            opacity: 1,
+            y: 0,
+            filter: "blur(0px)",
+            stagger: 0.05,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 92%",
+              end: "top 58%",
+              scrub: 0.6,
+            },
+          },
+        );
+      });
 
       root.querySelectorAll<HTMLElement>(".scrub-words").forEach((el) => {
         const words = Array.from(el.querySelectorAll<HTMLElement>(".scrub-word"));

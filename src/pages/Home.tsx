@@ -2,6 +2,7 @@ import { Link } from "../lib/router";
 import { useQuote } from "../lib/quote";
 import { HeroSlider } from "../components/HeroSlider";
 import { Reveal } from "../components/Reveal";
+import { CircularCarousel } from "../components/motion/CircularCarousel";
 import { Icon } from "../components/Icon";
 import { CountUp } from "../components/motion/CountUp";
 import { ScrubWords } from "../components/motion/ScrubWords";
@@ -228,17 +229,11 @@ export function Home() {
         </div>
       </section>
 
-      {/* ---------- Marquee filmstrip ---------- */}
-      <div className="marquee" aria-hidden="true">
-        <div className="marquee-track">
-          <div className="mq-group">
-            {marqueeImages.map((src, i) => <img key={"a" + i} src={src} alt="" loading="lazy" decoding="async" />)}
-          </div>
-          <div className="mq-group">
-            {marqueeImages.map((src, i) => <img key={"b" + i} src={src} alt="" loading="lazy" decoding="async" />)}
-          </div>
-        </div>
-      </div>
+      {/* ---------- Circular carousel (3D ring of hero frames) ---------- */}
+      <CircularCarousel
+        items={marqueeImages.map((src) => ({ src, alt: "", to: "/portfolio" }))}
+        ariaLabel="Selected frames from The F Lab weddings and events. Drag or use the arrows to browse; activate the front frame to open the portfolio."
+      />
     </>
   );
 }

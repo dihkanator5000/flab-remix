@@ -1,11 +1,22 @@
+import { useState } from "react";
 import { Link } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { Reveal } from "../components/Reveal";
+import { CircularGallery } from "../components/motion/CircularGallery";
+import { Lightbox } from "../components/Lightbox";
+import type { LightboxItem } from "../components/Lightbox";
 import { ScrubWords } from "../components/motion/ScrubWords";
 import { aboutContent, teamMembers, favoriteWorks } from "../data/content";
 import { teamImages } from "../data/siteAssets";
 
 export function About() {
+  const [lbIndex, setLbIndex] = useState<number | null>(null);
+  const galleryItems: LightboxItem[] = favoriteWorks.map((w) => ({
+    src: w.image,
+    title: w.title ?? null,
+    category: w.category,
+  }));
+
   return (
     <>
       <section className="page-hero">
@@ -99,16 +110,22 @@ export function About() {
           <p className="eyebrow" style={{ justifyContent: "center" }}>Gallery</p>
           <h2 className="section-title">{aboutContent.galleryTitle}</h2>
           <p className="section-lead" style={{ margin: "0 auto 38px" }}>{aboutContent.galleryLead}</p>
-          <div className="about-gallery-strip" aria-hidden="true">
-            {favoriteWorks.map((w) => (
-              <div key={w.slug}><img src={w.image} alt="" loading="lazy" decoding="async" /></div>
-            ))}
-          </div>
+          <CircularGallery
+            items={favoriteWorks.map((w) => ({
+              src: w.image,
+              label: w.title ?? w.category,
+              sublabel: w.title ? w.category : null,
+            }))}
+            onOpen={setLbIndex}
+            ariaLabel="Curved gallery of selected F Lab works. Drag, scroll or use the arrow keys to browse; activate the front photo to enlarge it."
+          />
           <Link to="/portfolio" className="btn btn--primary">
             View Our Full Portfolio <Icon name="arrow-right" size={14} />
           </Link>
         </div>
       </section>
+
+      <Lightbox items={galleryItems} index={lbIndex} onClose={() => setLbIndex(null)} onIndex={setLbIndex} />
     </>
   );
 }

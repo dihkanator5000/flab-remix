@@ -62,6 +62,8 @@ export function Navbar() {
         </div>
       </header>
 
+      <div className={"menu-prelayer" + (menuOpen ? " is-open" : "")} aria-hidden="true" />
+
       <div
         className={"menu-overlay" + (menuOpen ? " is-open" : "")}
         id="primary-menu"
@@ -77,7 +79,7 @@ export function Navbar() {
                 <li key={l.to}>
                   <Link to={l.to} className={isActive(l.to) ? "is-active" : ""} ariaLabel={l.label}>
                     <span className="menu-index">{String(i + 1).padStart(2, "0")}</span>
-                    {l.label}
+                    <span className="menu-link-text">{l.label}</span>
                     <Icon name="arrow-up-right" className="menu-arrow" />
                   </Link>
                 </li>
